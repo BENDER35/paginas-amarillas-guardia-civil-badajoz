@@ -67,7 +67,10 @@ glab api "projects/<ID>/variables" -X POST -f key=GH_MIRROR_TOKEN \
 
 ### Resultado de la verificación
 
-PENDIENTE_VERIFICACION
+- **Semilla ✅**: el commit inicial `3872838` se empujó a ambos repos y `git ls-remote` de GitHub y GitLab coincidieron.
+- **GitHub → GitLab ✅**: commit de prueba `7126615` (`PRUEBA-ESPEJO.md`) empujado solo a GitHub; el Action `mirror-a-gitlab` lo llevó a GitLab y ambos `main` quedaron con el mismo SHA.
+- **GitLab → GitHub ✅**: commit `e176f20` (`PRUEBA-DESDE-GITLAB.md`) empujado solo a GitLab; al lanzar el sondeo (`gh workflow run mirror-desde-gitlab.yml`, el mismo que corre cada 10 min) GitHub recibió ese mismo SHA.
+- **Limpieza ✅**: commit `22b6cf4` que retira ambos ficheros de prueba, empujado solo a GitHub y espejado a GitLab. Este documento se actualiza en el commit siguiente, también espejado.
 
 ## Si algún día deja de funcionar
 
