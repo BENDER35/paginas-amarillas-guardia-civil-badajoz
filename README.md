@@ -80,3 +80,20 @@ Sin etiqueta también puedes descargar el proyecto con *Code → Download ZIP*.
 
 MIT — úsalo, cópialo y modifícalo libremente. Las denominaciones oficiales
 pertenecen a la Guardia Civil; este proyecto no está afiliado a la Guardia Civil ni al Ayuntamiento de Badajoz. Verifica el dato en la fuente antes de usarlo.
+
+<!-- PLATAFORMAS:INICIO -->
+## Plataformas: Windows · Android (APK) · Termux y espejo GitHub <-> GitLab
+
+| Plataforma | Versión en este repo | Uso |
+|---|---|---|
+| Linux | Programa principal del repo (`probar-todo.sh`) | Ejecuta el programa como indica el README principal |
+| Windows | `windows/paginas-amarillas-guardia-civil-badajoz.cmd` / `windows/paginas-amarillas-guardia-civil-badajoz.ps1`, o el proyecto .NET: `windows-dotnet/BuscadorGuardiaCivilBad/BuscadorGuardiaCivilBad.csproj` | `powershell -ExecutionPolicy Bypass -File windows\paginas-amarillas-guardia-civil-badajoz.ps1 --list` · `windows\paginas-amarillas-guardia-civil-badajoz.cmd` |
+| Android (APK) | `android/paginas-amarillas-guardia-civil-badajoz.apk` (WebView + puente a Termux) | Instala el APK y pulsa «Ejecutar en Termux» (requiere Termux de F-Droid) |
+| Termux | `termux/paginas-amarillas-guardia-civil-badajoz.sh` | `bash termux/paginas-amarillas-guardia-civil-badajoz.sh --install` · `bash termux/paginas-amarillas-guardia-civil-badajoz.sh --list` · `bash termux/paginas-amarillas-guardia-civil-badajoz.sh --run 1` |
+
+- **Espejo bidireccional automático:** GitHub: https://github.com/BENDER35/paginas-amarillas-guardia-civil-badajoz · GitLab: https://gitlab.com/BENDER_5000/paginas-amarillas-guardia-civil-badajoz
+- GitLab → GitHub: *push mirror* nativo de GitLab (Settings → Repository → Mirroring) + respaldo `mirror-pull-gitlab.yml`.
+- GitHub → GitLab: workflow `mirror-to-gitlab.yml` + `scripts/mirror.sh --to gitlab` (sin `--force`; si diverge, avisa).
+- Verificar sin escribir: `bash scripts/mirror.sh --to gitlab --verify` y `bash scripts/mirror.sh --to github --verify`.
+- Detalle completo y comandos de compilación: [`PLATAFORMAS.md`](PLATAFORMAS.md).
+<!-- PLATAFORMAS:FIN -->
